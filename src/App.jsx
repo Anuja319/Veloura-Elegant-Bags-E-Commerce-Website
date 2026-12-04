@@ -9,6 +9,8 @@ import Home from "./Components/Home";
 import About from "./Components/About";
 import Login from "./Components/Login";
 import Products from "./Components/Products";
+import OrderDetails from "./Components/OrderDetails";
+import OrderStatus from "./Components/OrderStatus";
 
 function App() {
   return (
@@ -44,6 +46,24 @@ function App() {
               </>
             }
           ></Route>
+          <Route
+            path="/order-details"
+            element={
+              <>
+                <Navbar />
+                <OrderDetails />
+              </>
+            }
+          />
+          <Route
+            path="/order-status"
+            element={
+              <>
+                <Navbar />
+                <OrderStatus />
+              </>
+            }
+          />
         </Routes>
       </Router>
     </>
