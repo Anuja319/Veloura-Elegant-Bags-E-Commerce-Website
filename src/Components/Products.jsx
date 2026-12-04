@@ -6,6 +6,7 @@ import {
   WomenProducts,
   EverydayProducts,
   CollegeProducts,
+  TravelProducts,
 } from "../Products";
 
 function Products() {
@@ -18,7 +19,11 @@ function Products() {
         ? WomenProducts
         : selectedCategory === "Everyday"
           ? EverydayProducts
-          : CollegeProducts;
+          : selectedCategory === "College"
+            ? CollegeProducts
+            : selectedCategory === "Travel"
+              ? TravelProducts
+              : AllProducts;
 
   return (
     <>
@@ -75,6 +80,12 @@ function Products() {
             onClick={() => setSelectedCategory("College")}
           >
             College Collection
+          </button>
+          <button
+            className="btn btn-outline-dark"
+            onClick={() => setSelectedCategory("Travel")}
+          >
+            Travel Collection
           </button>
         </div>
 
