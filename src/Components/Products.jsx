@@ -1,29 +1,46 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import ProductCard from "./ProductCard";
 
-import {
-  AllProducts,
-  WomenProducts,
-  EverydayProducts,
-  CollegeProducts,
-  TravelProducts,
-} from "../Products";
-
 function Products() {
+  const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  let displayProducts =
+  // GET API - Fetch products from JSON Server
+  useEffect(() => {
+    fetch("http://localhost:3000/products")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch products");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setProducts(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        setError("Unable to load products. Please try again.");
+        setLoading(false);
+      });
+  }, []);
+
+  // Filter products based on selected category
+  const displayProducts =
     selectedCategory === "All"
-      ? AllProducts
-      : selectedCategory === "Women"
-        ? WomenProducts
-        : selectedCategory === "Everyday"
-          ? EverydayProducts
-          : selectedCategory === "College"
-            ? CollegeProducts
-            : selectedCategory === "Travel"
-              ? TravelProducts
-              : AllProducts;
+      ? products
+      : products.filter(
+          (item) =>
+            item.category ===
+            (selectedCategory === "Women"
+              ? "WOMEN'S COLLECTION"
+              : selectedCategory === "Everyday"
+                ? "EVERYDAY COLLECTION"
+                : selectedCategory === "College"
+                  ? "COLLEGE COLLECTION"
+                  : "TRAVEL COLLECTION"),
+        );
 
   return (
     <>
@@ -81,6 +98,7 @@ function Products() {
           >
             College Collection
           </button>
+
           <button
             className="btn btn-outline-dark"
             onClick={() => setSelectedCategory("Travel")}
@@ -91,8 +109,16 @@ function Products() {
 
         {/* Product Details */}
         <div className="row">
-          {displayProducts.map((val) => {
-            return (
+          {loading ? (
+            <p className="text-center">Loading products...</p>
+          ) : error ? (
+            <p className="text-danger text-center">{error}</p>
+          ) : displayProducts.length === 0 ? (
+            <p className="text-center">
+              No products available in this category.
+            </p>
+          ) : (
+            displayProducts.map((val) => (
               <ProductCard
                 key={val.id}
                 id={val.id}
@@ -102,8 +128,8 @@ function Products() {
                 description={val.description}
                 image={val.image}
               />
-            );
-          })}
+            ))
+          )}
         </div>
       </div>
     </>

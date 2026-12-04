@@ -11,6 +11,7 @@ import Login from "./Components/Login";
 import Products from "./Components/Products";
 import OrderDetails from "./Components/OrderDetails";
 import OrderStatus from "./Components/OrderStatus";
+import ProductManagement from "./Components/ProductManagement";
 
 function App() {
   return (
@@ -61,6 +62,15 @@ function App() {
               <>
                 <Navbar />
                 <OrderStatus />
+              </>
+            }
+          />
+          <Route
+            path="/product-management"
+            element={
+              <>
+                <Navbar />
+                <ProductManagement />
               </>
             }
           />

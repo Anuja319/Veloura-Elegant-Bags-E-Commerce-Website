@@ -46,6 +46,11 @@ function Navbar() {
                 Contact
               </NavLink>
             </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/product-management">
+                Manage Products
+              </NavLink>
+            </li>
           </ul>
         </div>
       </div>
