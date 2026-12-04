@@ -5,9 +5,9 @@ function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-light">
       <div className="container-fluid">
-        <a className="navbar-brand" to="#">
+        <NavLink className="navbar-brand" to="/">
           Veloura
-        </a>
+        </NavLink>
 
         <button
           className="navbar-toggler"
@@ -24,19 +24,19 @@ function Navbar() {
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav ms-auto">
             <li className="nav-item">
-              <NavLink className="nav-link active" to="/">
+              <NavLink className="nav-link" to="/home">
                 Home
               </NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink className="nav-link" to="/About">
+              <NavLink className="nav-link" to="/about">
                 About
               </NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink className="nav-link" to="#">
+              <NavLink className="nav-link" to="/products">
                 Collections
               </NavLink>
             </li>

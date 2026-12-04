@@ -8,18 +8,42 @@ import Navbar from "./Components/Navbar";
 import Home from "./Components/Home";
 import About from "./Components/About";
 import Login from "./Components/Login";
+import Products from "./Components/Products";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <>
       <Router>
-        <Navbar></Navbar>
         <Routes>
-          <Route path="/" element={<Home />}></Route>
-          <Route path="/about" element={<About />}></Route>
-          <Route path="/login" element={<Login />}></Route>
+          <Route path="/" element={<Login />}></Route>
+
+          <Route
+            path="/home"
+            element={
+              <>
+                <Navbar />
+                <Home />
+              </>
+            }
+          ></Route>
+          <Route
+            path="/about"
+            element={
+              <>
+                <Navbar />
+                <About />
+              </>
+            }
+          ></Route>
+          <Route
+            path="/products"
+            element={
+              <>
+                <Navbar />
+                <Products />
+              </>
+            }
+          ></Route>
         </Routes>
       </Router>
     </>
