@@ -1,4 +1,5 @@
 import React from "react";
+import { NavLink } from "react-router-dom";
 
 function Home() {
   const categories = [
@@ -109,7 +110,9 @@ function Home() {
                 className="btn btn-lg text-white rounded-0 px-5 py-3"
                 style={{ backgroundColor: "#743b4b" }}
               >
-                EXPLORE COLLECTION
+                <NavLink className="nav-link" to="/products">
+                  Explore Collection
+                </NavLink>
               </button>
 
               <div className="d-flex gap-4 mt-5">

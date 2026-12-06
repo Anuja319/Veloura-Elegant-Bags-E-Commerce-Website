@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import ProductCard from "./ProductCard";
+import { AllProducts } from "../Products";
 
 function Products() {
   const [products, setProducts] = useState([]);
+  const [apiProducts, setApiProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -17,7 +19,7 @@ function Products() {
         return response.json();
       })
       .then((data) => {
-        setProducts(data);
+        setApiProducts(data);
         setLoading(false);
       })
       .catch((error) => {
@@ -26,11 +28,21 @@ function Products() {
       });
   }, []);
 
+  const allProducts = [
+    ...AllProducts,
+    ...apiProducts.filter(
+      (apiProduct) =>
+        !AllProducts.some(
+          (staticProduct) => staticProduct.name === apiProduct.name,
+        ),
+    ),
+  ];
+
   // Filter products based on selected category
   const displayProducts =
     selectedCategory === "All"
-      ? products
-      : products.filter(
+      ? allProducts
+      : allProducts.filter(
           (item) =>
             item.category ===
             (selectedCategory === "Women"
