@@ -42,11 +42,6 @@ function Navbar() {
             </li>
 
             <li className="nav-item">
-              <NavLink className="nav-link" to="#">
-                Contact
-              </NavLink>
-            </li>
-            <li className="nav-item">
               <NavLink className="nav-link" to="/product-management">
                 Manage Products
               </NavLink>
