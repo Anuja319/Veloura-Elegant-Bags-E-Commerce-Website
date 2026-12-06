@@ -3,7 +3,6 @@ import ProductCard from "./ProductCard";
 import { AllProducts } from "../Products";
 
 function Products() {
-  const [products, setProducts] = useState([]);
   const [apiProducts, setApiProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [loading, setLoading] = useState(true);
@@ -22,12 +21,13 @@ function Products() {
         setApiProducts(data);
         setLoading(false);
       })
-      .catch((error) => {
-        setError("Unable to load products. Please try again.");
+      .catch(() => {
+        setError("Unable to load new products.");
         setLoading(false);
       });
   }, []);
 
+  // Combine static products and API products
   const allProducts = [
     ...AllProducts,
     ...apiProducts.filter(
@@ -38,7 +38,7 @@ function Products() {
     ),
   ];
 
-  // Filter products based on selected category
+  // Filter products by category
   const displayProducts =
     selectedCategory === "All"
       ? allProducts
@@ -130,9 +130,9 @@ function Products() {
               No products available in this category.
             </p>
           ) : (
-            displayProducts.map((val) => (
+            displayProducts.map((val, index) => (
               <ProductCard
-                key={val.id}
+                key={`${val.category}-${val.id || index}`}
                 id={val.id}
                 category={val.category}
                 name={val.name}
